@@ -1,0 +1,37 @@
+<resources>
+    <style name="Theme.CarTube" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#E53935</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">#FF5252</item>
+        <item name="android:windowBackground">#060608</item>
+        <item name="android:statusBarColor">#0F1014</item>
+        <item name="android:navigationBarColor">#0F1014</item>
+        <item name="alertDialogTheme">@style/CarDialog</item>
+    </style>
+
+    <!-- Dark rounded dialogs with large text for the car screen -->
+    <style name="CarDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">#FF5252</item>
+        <item name="android:windowBackground">@drawable/dialog_bg</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColor">#E6E8EE</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <!-- Pill button with icon + label, sized for touch in a car -->
+    <style name="CarButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:minWidth">112dp</item>
+        <item name="android:background">@drawable/btn_pill</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:drawablePadding">10dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+</resources>

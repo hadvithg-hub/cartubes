@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#060608"
+    android:keepScreenOn="true"
+    android:orientation="vertical">
+
+    <!-- ===== Top bar ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:background="@drawable/bar_top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="16dp">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="CarTube"
+            android:src="@drawable/ic_logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.02"
+            android:text="CarTube"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="#2A2D35" />
+
+        <TextView
+            android:id="@+id/statusChip"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/pill_status"
+            android:backgroundTint="#3A3D46"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:paddingStart="18dp"
+            android:paddingEnd="20dp"
+            android:text="●  WAITING FOR GPS"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:gravity="bottom"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/speedText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-light"
+                android:includeFontPadding="false"
+                android:text="--"
+                android:textColor="#FFFFFF"
+                android:textSize="30sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="3dp"
+                android:text="km/h"
+                android:textColor="#8A8F9C"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnBack"
+            style="@style/CarButton"
+            android:drawableStart="@drawable/ic_back"
+            android:text="Back" />
+
+        <TextView
+            android:id="@+id/btnHome"
+            style="@style/CarButton"
+            android:layout_marginStart="10dp"
+            android:drawableStart="@drawable/ic_home"
+            android:text="Home" />
+
+        <TextView
+            android:id="@+id/btnRear"
+            style="@style/CarButton"
+            android:layout_marginStart="10dp"
+            android:drawableStart="@drawable/ic_screen"
+            android:text="Rear screen" />
+    </LinearLayout>
+
+    <!-- ===== Video area: WebView index 0, fullscreen video inserted at index 1, lock overlay on top ===== -->
+    <FrameLayout
+        android:id="@+id/videoContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <WebView
+            android:id="@+id/mainWeb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:id="@+id/lockOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/lock_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp">
+
+            <FrameLayout
+                android:layout_width="128dp"
+                android:layout_height="128dp"
+                android:background="@drawable/icon_halo">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Car"
+                    android:src="@drawable/ic_car" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/lockTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="Drive safe"
+                android:textColor="#FFFFFF"
+                android:textSize="36sp" />
+
+            <TextView
+                android:id="@+id/lockText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:maxWidth="560dp"
+                android:text="Video resumes when the car is parked"
+                android:textColor="#9AA0AD"
+                android:textSize="19sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ===== Rear-screen remote (only when a rear display is active) ===== -->
+    <LinearLayout
+        android:id="@+id/rearControls"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:background="@drawable/bar_bottom"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:contentDescription="Rear screen"
+            android:src="@drawable/ic_screen" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.1"
+                android:text="REAR SCREEN"
+                android:textColor="#FF5252"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Playing for back-seat passengers"
+                android:textColor="#9AA0AD"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/rearBack"
+            style="@style/CarButton"
+            android:drawableStart="@drawable/ic_back"
+            android:text="Back" />
+
+        <ImageView
+            android:id="@+id/rearPlayPause"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/btn_round_primary"
+            android:clickable="true"
+            android:contentDescription="Play or pause"
+            android:focusable="true"
+            android:padding="16dp"
+            android:src="@drawable/ic_play" />
+
+        <TextView
+            android:id="@+id/rearHome"
+            style="@style/CarButton"
+            android:drawableStart="@drawable/ic_home"
+            android:text="Home" />
+    </LinearLayout>
+</LinearLayout>
